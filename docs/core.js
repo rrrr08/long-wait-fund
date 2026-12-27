@@ -34,8 +34,10 @@
     return open.slice(0, Math.max(RULES.minPets, Math.ceil(pets.length * RULES.topShare)));
   }
   // Whole-ringgit split weighted by chance of a long wait, never above a pet's gap. Leftover moves to the next pets.
-  function allocate(amount, pets) {
-    let left = Math.floor(amount); const give = new Map();
+  // A donor who came for one pet can put that pet first; whatever its goal does not need follows the usual rule.
+  function allocate(amount, pets, firstId) {
+    let left = Math.floor(amount); const give = new Map(), first = pets.find(p => p.id === firstId);
+    if (first && gap(first) > 0 && left > 0) { const g = Math.min(gap(first), left); give.set(first.id, g); left -= g; }
     const room = p => gap(p) - (give.get(p.id) || 0);
     let list = shortlist(pets);
     while (left > 0) {

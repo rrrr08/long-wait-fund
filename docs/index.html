@@ -8,8 +8,10 @@
 <p class="lead">Some pets go home in a week. Others wait for months, and every day costs a shelter food and care. We estimate each pet's wait and send your gift where that wait is likely to be longest.</p>
 <form id="give" class="panel" novalidate><fieldset><legend>Your gift</legend><div class="chips" id="chips"></div>
 <label for="amount">Or another amount (RM)</label><input id="amount" type="number" inputmode="numeric" min="1" max="1000" step="1" value="20"></fieldset>
-<div id="preview" aria-live="polite"></div><p id="err" class="err" role="alert"></p><button class="primary" type="submit">Give RM 20 (demo)</button></form>
+<p id="first" hidden></p><div id="preview" aria-live="polite"></div><p id="err" class="err" role="alert"></p><button class="primary" type="submit">Give RM 20 (demo)</button></form>
 <h2>Pets in the fund</h2><p class="muted" id="poolnote"></p><div id="pets" class="grid"></div></section>
+
+<section id="pet" hidden><div id="petbody"></div></section>
 
 <section id="shelter" hidden><h1>Add a pet, get a care goal</h1><p class="lead">Fill in what you know. The estimate updates as you type and is worked out on this device; nothing is uploaded.</p>
 <div class="two"><form id="add" class="panel" novalidate>
