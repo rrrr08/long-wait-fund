@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long Wait Fund</title><meta name="description" content="Give to the rescue pets likely to wait longest for a home.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="#fund">Long Wait Fund</a><nav aria-label="Main"><a href="#fund">Give</a><a href="#shelter">For shelters</a><a href="#sponsor">Sponsors</a><a href="#proof">Does it work?</a></nav></header>
+<p class="note">Demo with made-up animals and pretend payments. No money moves.</p>
+<main>
+<section id="fund"><h1>Give to the pets who will wait longest</h1>
+<p class="lead">Some pets go home in a week. Others wait for months, and every day costs a shelter food and care. We estimate each pet's wait and send your gift where that wait is likely to be longest.</p>
+<form id="give" class="panel" novalidate><fieldset><legend>Your gift</legend><div class="chips" id="chips"></div>
+<label for="amount">Or another amount (RM)</label><input id="amount" type="number" inputmode="numeric" min="1" max="1000" step="1" value="20"></fieldset>
+<div id="preview" aria-live="polite"></div><p id="err" class="err" role="alert"></p><button class="primary" type="submit">Give RM 20 (demo)</button></form>
+<h2>Pets in the fund</h2><p class="muted" id="poolnote"></p><div id="pets" class="grid"></div></section>
+
+<section id="shelter" hidden><h1>Add a pet, get a care goal</h1><p class="lead">Fill in what you know. The estimate updates as you type and is worked out on this device; nothing is uploaded.</p>
+<div class="two"><form id="add" class="panel" novalidate>
+<label for="f-name">Name</label><input id="f-name" maxlength="30" required>
+<div class="row"><div><label for="f-type">Animal</label><select id="f-type"><option value="1">Dog</option><option value="2">Cat</option></select></div><div><label for="f-age">Age (months)</label><input id="f-age" type="number" min="0" max="255" value="12"></div></div>
+<label for="f-breed">Breed</label><select id="f-breed"></select>
+<div class="row"><div><label for="f-gender">Sex</label><select id="f-gender"><option value="1">Male</option><option value="2">Female</option><option value="3">Mixed group</option></select></div><div><label for="f-quantity">How many animals</label><input id="f-quantity" type="number" min="1" max="20" value="1"></div></div>
+<div class="row"><div><label for="f-size">Adult size</label><select id="f-size"><option value="1">Small</option><option value="2" selected>Medium</option><option value="3">Large</option><option value="4">Extra large</option></select></div><div><label for="f-fur">Fur</label><select id="f-fur"><option value="1">Short</option><option value="2">Medium</option><option value="3">Long</option></select></div></div>
+<div class="row"><div><label for="f-vaccinated">Vaccinated</label><select id="f-vaccinated"><option value="1">Yes</option><option value="0" selected>No</option><option value="-1">Not sure</option></select></div><div><label for="f-dewormed">Dewormed</label><select id="f-dewormed"><option value="1">Yes</option><option value="0" selected>No</option><option value="-1">Not sure</option></select></div></div>
+<div class="row"><div><label for="f-sterilized">Neutered</label><select id="f-sterilized"><option value="1">Yes</option><option value="0" selected>No</option><option value="-1">Not sure</option></select></div><div><label for="f-health">Health</label><select id="f-health"><option value="1">Healthy</option><option value="2">Minor injury</option><option value="3">Serious injury</option></select></div></div>
+<div class="row"><div><label for="f-photos">Photos</label><input id="f-photos" type="number" min="0" max="30" value="3"></div><div><label for="f-colors">Colours</label><select id="f-colors"><option>1</option><option>2</option><option>3</option></select></div></div>
+<div class="row"><div><label for="f-fee">Adoption fee (RM)</label><input id="f-fee" type="number" min="0" max="3000" value="0"></div><div><label for="f-daily">Daily care cost, each (RM)</label><input id="f-daily" type="number" min="1" max="200" value="6"></div></div>
+<label for="f-story">Story</label><textarea id="f-story" rows="4" maxlength="3000"></textarea>
+<p id="adderr" class="err" role="alert"></p><button class="primary" type="submit">Add to the fund (demo)</button></form>
+<div class="panel" id="estimate" aria-live="polite"></div></div></section>
+
+<section id="sponsor" hidden><h1>Match gifts, not clicks</h1><p class="lead">A sponsor sets a budget. Each completed gift is matched ringgit for ringgit until it runs out. Views, likes and clicks are never paid for, so there is nothing for a bot to earn.</p>
+<div class="panel"><p class="big" id="pool"></p><p id="poolstat" class="muted"></p><label for="topup">Add sponsor budget (RM, demo)</label><div class="row"><input id="topup" type="number" min="1" max="100000" value="500"><button id="topbtn" type="button">Add budget</button></div><p id="toperr" class="err" role="alert"></p></div>
+<h2>Safeguards</h2><ul><li>Matching is worked out only after a payment completes.</li><li>One donor can unlock at most RM 20 of matching a day. In this demo that limit is per browser; a live version must tie it to the payment account.</li><li>A pet stops receiving gifts at its goal. Anything left goes to the next pets.</li><li>A live version should hold payouts to new shelters until PetFinder.my has verified them.</li></ul>
+<h2>Gift history on this device</h2><div id="ledger"></div><button id="reset" type="button">Reset demo</button></section>
+
+<section id="proof" hidden><h1>Does it find the right pets?</h1><div id="evidence"></div></section>
+</main>
+<dialog id="receipt" aria-labelledby="r-title"><h2 id="r-title">Thank you</h2><div id="r-body"></div><button class="primary" id="r-close" type="button">Done</button></dialog>
+<footer>Model trained on PetFinder.my's public Kaggle competition data. Not connected to the live PetFinder.my site.</footer>
+<script src="model.js"></script><script src="results.js"></script><script src="pets.js"></script><script src="core.js"></script><script src="app.js"></script></body></html>

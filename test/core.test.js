@@ -1,0 +1,12 @@
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path');
+const C = require('../docs/core.js'), out = f => JSON.parse(fs.readFileSync(path.join(__dirname, '../model', f)));
+const M = out('model.json'), REF = out('reference.json');
+global.window = {}; require('../docs/pets.js');
+const pool = () => window.DEMO_PETS.map(p => ({ ...p, pred: C.predict(p, M) })), sum = r => r.lines.reduce((a, l) => a + l.rm, 0);
+test('browser model equals the notebook model', () => { let mx = 0; REF.forEach(r => C.predictVector(r.x, M).forEach((v, i) => { mx = Math.max(mx, Math.abs(v - r.p[i])); })); assert.ok(mx < 2e-3, 'max diff ' + mx); console.log('max diff', mx); });
+test('every gift is fully accounted for and no pet passes its goal', () => { for (let a = 1; a <= 1000; a += 7) { const ps = pool(), r = C.allocate(a, ps); assert.equal(sum(r) + r.unspent, a); r.lines.forEach(l => { assert.ok(l.rm > 0 && Number.isInteger(l.rm)); assert.ok(l.rm <= C.gap(ps.find(p => p.id === l.id))); }); } });
+test('gift larger than all need leaves the rest unspent', () => { const ps = pool(), need = ps.reduce((a, p) => a + C.gap(p), 0), r = C.allocate(need + 50, ps); assert.equal(r.unspent, 50); assert.equal(C.allocate(10, []).unspent, 10); });
+test('small gifts go only to the shortlist', () => { const ps = pool(), s = new Set(C.shortlist(ps).map(p => p.id)); C.allocate(20, ps).lines.forEach(l => assert.ok(s.has(l.id))); assert.equal(s.size, 3); });
+test('match respects cap, pool and prior use', () => { assert.equal(C.match(50, 0, 500), 20); assert.equal(C.match(50, 15, 500), 5); assert.equal(C.match(50, 25, 500), 0); assert.equal(C.match(10, 0, 4), 4); });
+test('bad gifts are refused', () => { [NaN, 0, -5, 1.5, 1001, Infinity].forEach(a => assert.ok(C.checkGift(a))); [1, 20, 1000].forEach(a => assert.equal(C.checkGift(a), '')); });
+test('odd profiles still give valid probabilities', () => { [{ age: 255 }, { age: 0, story: '' }, { breed: 99999 }, { fee: 3000, photos: 30, quantity: 20 }].forEach(o => { const p = C.predict({ ...window.DEMO_PETS[0], ...o }, M); assert.ok(Math.abs(p.probs.reduce((a, b) => a + b) - 1) < 1e-9 && p.days >= 0 && p.days <= 100); }); assert.throws(() => C.predict({ ...window.DEMO_PETS[0], age: NaN }, M)); });
