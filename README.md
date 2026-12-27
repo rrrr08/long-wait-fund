@@ -4,6 +4,8 @@ A donation app that sends gifts to the rescue pets likely to wait longest for a 
 
 **Live app:** https://rrrr08.github.io/long-wait-fund/
 
+Every pet has its own link, for example [Hitam](https://rrrr08.github.io/long-wait-fund/#pet=demo10), that can go on a listing or in a group chat. A donor can help that pet first; the rest of the gift follows the queue.
+
 - `docs/` is the whole app: plain HTML, CSS and JavaScript, with the model as data. Open `docs/index.html` or host the folder anywhere.
 - `notebook/` trains and tests the model and writes `model.json` and `results.json`.
 - `test/` checks the donation split and that the app's model matches the notebook.
