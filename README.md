@@ -15,6 +15,6 @@ Run the tests with Node 20 or later: `node --test test/core.test.js`
 Payments, sponsors and animals are simulated. The app does not contact PetFinder.my.
 The model was trained on the competition data, which has its own terms. The code is under the MIT licence.
 
-**Walkthrough video (narrated, 93 seconds):** https://youtu.be/Jh5TK936m6g
+**Walkthrough video (narrated, 2 minutes):** https://youtu.be/-g20uYWh3jg
 
 ![Choosing a gift](images/1_give.png)
